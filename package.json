@@ -13,7 +13,7 @@
     "test:fuses": "node scripts/check-fuses.js",
     "test:boot": "node scripts/check-boot.js",
     "build": "electron-builder --mac dir --publish never",
-    "build:dmg": "electron-builder --mac dmg --x64 --arm64 --publish never",
+    "build:dmg": "CSC_IDENTITY_AUTO_DISCOVERY=false npm run build -- --arm64 && codesign --force --deep --sign - dist/mac-arm64/OOPZ.app && codesign --verify --deep --strict dist/mac-arm64/OOPZ.app && electron-builder --mac dmg --arm64 --prepackaged dist/mac-arm64/OOPZ.app --publish never",
     "clean": "node -e \"require('fs').rmSync('node_modules',{recursive:true,force:true});require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "keywords": [
@@ -73,7 +73,6 @@
         {
           "target": "dmg",
           "arch": [
-            "x64",
             "arm64"
           ]
         }
@@ -105,7 +104,8 @@
           "type": "link",
           "path": "/Applications"
         }
-      ]
+      ],
+      "artifactName": "OOPZ-${version}-${arch}.${ext}"
     }
   }
 }

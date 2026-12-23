@@ -2,12 +2,24 @@
   <img src="assets/icon.png" width="88" alt="OOPZ 图标">
   <h1>OOPZ for macOS</h1>
   <p>在 Mac 上发起屏幕共享，队友直接在 Oopz 语音频道观看。</p>
-  <p><a href="#从源码安装">从源码安装</a> · <a href="#使用方法">使用方法</a> · <a href="#常见问题">常见问题</a> · <a href="LICENSE">MIT</a></p>
+  <p><a href="https://github.com/ZiyueW1116/OOPZ-macOS/releases/latest">下载 Apple 芯片版 DMG</a> · <a href="#从源码安装">从源码安装</a> · <a href="#使用方法">使用方法</a> · <a href="#常见问题">常见问题</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
 这是基于 [rootphantomer/Oopz_dmg](https://github.com/rootphantomer/Oopz_dmg) 的非官方客户端。它用 Electron 加载 [Oopz 网页版](https://web.oopz.cn/)，在窗口右上角提供一个「共享屏幕」按钮。队友无需安装这个客户端，也无需打开外部链接。
 
 **发起共享需要账号具有 Oopz 屏幕共享权益。** 客户端会向 Oopz 查询可用画质和人数上限，普通会员与屏幕共享权益分开计算。当前只共享画面，频道语音沿用原设置，不传输系统声音。
+
+## 下载安装
+
+[下载 OOPZ 1.5.1 · Apple 芯片版 DMG](https://github.com/ZiyueW1116/OOPZ-macOS/releases/download/v1.5.1/OOPZ-1.5.1-arm64.dmg) · [发布说明和 SHA-256 校验值](https://github.com/ZiyueW1116/OOPZ-macOS/releases/tag/v1.5.1)
+
+**仅提供 Apple 芯片（arm64）安装包。** 构建和实测环境为 Apple M5、macOS 26.5.2（25F84）。这是个人自用项目，不维护其他机型或系统版本的兼容性。没有 Intel 或通用安装包。其他环境请自行[从源码构建](#从源码安装)并按需适配。
+
+1. 退出已运行的 Oopz，双击下载的 DMG。
+2. 将 `OOPZ.app` 拖到「应用程序」，推出安装镜像。
+3. 在「应用程序」里打开 OOPZ，登录后加入语音频道。
+
+安装包内的应用仅有本地临时签名，未使用 Developer ID 签名，也未经 Apple 公证。若 macOS 提示无法验证开发者，请先核对下载来源和校验值。确认可信后，按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 处理。若系统提示应用已损坏或含有恶意软件，请停止安装。
 
 ## 使用方法
 
@@ -26,7 +38,7 @@
 
 ## 从源码安装
 
-在 Mac 上准备好 Git、Node.js 22.12 或更高版本及 npm。以下步骤适用于 Apple 芯片。先退出正在运行的 Oopz 客户端。
+在 Mac 上准备好 Git、Node.js 22.12 或更高版本及 npm，先退出正在运行的 Oopz 客户端。下面以 Apple 芯片为例。
 
 ```sh
 git clone https://github.com/ZiyueW1116/OOPZ-macOS.git
@@ -42,7 +54,9 @@ open dist/mac-arm64
 
 将 Finder 中的 `OOPZ.app` 拖进「应用程序」。上述命令对本机生成的应用进行临时签名，项目没有 Apple 开发者签名或公证。想先从源码运行，可以在依赖安装完成后执行 `npm start`。
 
-本项目与上游沿用相同的应用标识和本地登录分区。请勿同时运行两个版本。应用不会自动从上游下载或安装更新，更新本项目时请拉取源码后重新构建。
+如需生成同款 Apple 芯片安装镜像，在安装依赖后执行 `npm run build:dmg`，产物位于 `dist/`。其他架构请自行调整构建参数和签名路径。
+
+本项目与上游沿用相同的应用标识和本地登录分区。请勿同时运行两个版本。应用不自动更新，请从 [Releases](https://github.com/ZiyueW1116/OOPZ-macOS/releases) 下载新版或拉取源码后重新构建。
 
 ## 兼容性与实测
 
