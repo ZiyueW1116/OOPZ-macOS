@@ -19,7 +19,33 @@
 2. 将 `OOPZ.app` 拖到「应用程序」，推出安装镜像。
 3. 在「应用程序」里打开 OOPZ，登录后加入语音频道。
 
-安装包内的应用仅有本地临时签名，未使用 Developer ID 签名，也未经 Apple 公证。若 macOS 提示无法验证开发者，请先核对下载来源和校验值。确认可信后，按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 处理。若系统提示应用已损坏或含有恶意软件，请停止安装。
+### Tips · 首次打开被 macOS 拦截怎么办？
+
+OOPZ 只有本地临时签名，未使用 Developer ID 签名，也未经 Apple 公证。请先看清弹窗里的提示。
+
+> [!TIP]
+> **「无法验证开发者」或「Apple 无法检查是否包含恶意软件」**
+>
+> 1. 在「应用程序」里双击一次 OOPZ，出现提示后点「完成」或「取消」。
+> 2. 确认安装包来自[本项目的 Releases](https://github.com/ZiyueW1116/OOPZ-macOS/releases)，校验通过且你信任此版本后，打开 **系统设置 → 隐私与安全性**。
+> 3. 向下滚动，找到 OOPZ 旁的 **仍要打开**（Open Anyway），点击后按提示确认「打开」。以后一般可以直接双击启动。
+
+<details>
+<summary>如何校验下载的 DMG？</summary>
+
+如果 v1.5.1 安装包保存在默认的「下载」文件夹中，打开「终端」，粘贴以下命令并回车。
+
+```sh
+cd ~/Downloads && echo '3162300e6773fa15795986fd01c4c3ce160c464aed49ccaab57d3e0a568a9f2a  OOPZ-1.5.1-arm64.dmg' | shasum -a 256 -c -
+```
+
+看到 `OOPZ-1.5.1-arm64.dmg: OK` 表示文件与发布版本一致。若显示 `FAILED`，请停止安装并重新下载。其他版本请核对对应发布页的 SHA-256。
+
+</details>
+
+如果提示 **「OOPZ.app 已损坏，无法打开」**（is damaged and can’t be opened），请先停止使用这份应用，重新下载 DMG，校验通过后再复制到「应用程序」。如果仍然报错，可以[从源码构建](#从源码安装)。
+
+如果提示 **「将损坏你的电脑」** 或已检测到恶意软件，请停止安装，勿强行打开。各种提示的含义见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 ## 使用方法
 
