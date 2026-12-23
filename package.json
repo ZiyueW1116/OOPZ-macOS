@@ -1,0 +1,111 @@
+{
+  "name": "oopz",
+  "productName": "OOPZ",
+  "version": "1.5.1",
+  "description": "非官方 Oopz macOS 客户端，支持在语音频道中发起屏幕共享",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node scripts/check-offline.js && node scripts/check-permissions.js && node --check lib/titlebar.js && node --check lib/channel-share.js && node --test scripts/check-share.js",
+    "test:share-loopback": "electron scripts/check-share-loopback.js",
+    "test:share-runtime": "electron scripts/check-share-runtime.js",
+    "test:smoke": "electron scripts/smoke-offline.js",
+    "test:fuses": "node scripts/check-fuses.js",
+    "test:boot": "node scripts/check-boot.js",
+    "build": "electron-builder --mac dir --publish never",
+    "build:dmg": "electron-builder --mac dmg --x64 --arm64 --publish never",
+    "clean": "node -e \"require('fs').rmSync('node_modules',{recursive:true,force:true});require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "keywords": [
+    "electron",
+    "macos",
+    "oopz",
+    "voice-chat"
+  ],
+  "author": "ZiyueW1116",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZiyueW1116/OOPZ-macOS.git"
+  },
+  "homepage": "https://github.com/ZiyueW1116/OOPZ-macOS#readme",
+  "bugs": {
+    "url": "https://github.com/ZiyueW1116/OOPZ-macOS/issues"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "fast-uri": "^3.1.9",
+    "minimatch": "^11.0.10",
+    "tar": "^8.0.2"
+  },
+  "build": {
+    "appId": "cn.oopz.app",
+    "productName": "OOPZ",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "offline.html",
+      "lib/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
+    "publish": null,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "在 Oopz 语音频道中使用麦克风。",
+        "NSCameraUsageDescription": "允许 Oopz 在你选择视频功能时使用摄像头。"
+      }
+    },
+    "dmg": {
+      "title": "OOPZ",
+      "icon": "assets/icon.icns",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
